@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Examen: Computación I y II</title>
+<meta name="claude:search" content="Examen en línea de opción múltiple con 20 preguntas sobre las especialidades Computación I y II del Club de Conquistadores. Se responde, se califica al instante con explicaciones y se descarga el resultado en PDF.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f7fc;--card:#fff;--fg:#1f2937;--muted:#5b6678;--head:#14275b;--gold:#f2b705;--ok:#1d7a34;--okbg:#e6f4ea;--bad:#b3261e;--badbg:#fdeceb;--line:#d5dcea;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1526;--card:#18213a;--fg:#e8ecf5;--muted:#9aa6bd;--head:#a9bcff;--ok:#7bd88f;--okbg:#17301f;--bad:#ff9d96;--badbg:#38201f;--line:#2c3856}}
+:root[data-theme="dark"]{--bg:#0e1526;--card:#18213a;--fg:#e8ecf5;--muted:#9aa6bd;--head:#a9bcff;--ok:#7bd88f;--okbg:#17301f;--bad:#ff9d96;--badbg:#38201f;--line:#2c3856}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 Calibri,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+h1{font:700 28px/1.2 Cambria,Georgia,serif;color:var(--head);margin:8px 0 4px}
+h2{font:700 22px/1.2 Cambria,Georgia,serif;color:var(--head);margin:32px 0 12px}
+.sub{color:var(--muted);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}
+.card.ok{background:var(--okbg);border-color:var(--ok)}.card.bad{background:var(--badbg);border-color:var(--bad)}
+fieldset{border:0;margin:0;padding:0}
+legend{font-weight:700;padding:0;margin-bottom:8px}
+label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;cursor:pointer}
+label:hover{background:var(--bg)}
+input[type=radio]{margin-top:5px;accent-color:var(--head)}
+input[type=text]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);font:inherit}
+button{font:700 16px Calibri,Arial,sans-serif;padding:12px 20px;border:0;border-radius:10px;background:var(--head);color:var(--bg);cursor:pointer;margin:4px 8px 4px 0}
+button.alt{background:transparent;color:var(--head);border:2px solid var(--head)}
+.exp{margin:8px 0 0;font-size:15px;color:var(--muted)}
+.score{font:700 40px/1.1 Cambria,Georgia,serif;color:var(--head)}
+.msg{color:var(--bad);font-weight:700;min-height:1.5em}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:8px 0 16px}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+@media print{button,.bar{display:none}body{background:#fff;color:#000}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<h1>Examen de Computación I y II</h1>
+<p class="sub">Especialidades del Club de Conquistadores · 20 preguntas · Aprobación: 14 aciertos</p>
+<div class="card"><label for="nombre" style="padding:0 0 6px;cursor:default"><b>Nombre del Conquistador</b></label><input id="nombre" type="text" placeholder="Escribe tu nombre" autocomplete="off"></div>
+<div class="bar" aria-hidden="true"><i id="prog"></i></div>
+<div id="exam"></div>
+<p class="msg" id="msg" role="alert"></p>
+<button id="go">Calificar examen</button>
+<section id="res" hidden></section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+var EX=[
+{t:"Computación I",q:[
+["¿Qué componente usaban las computadoras de primera generación?",["Transistores","Tubos de vacío","Microprocesadores","Circuitos integrados"],1,"Las computadoras de 1940 a 1956 usaban tubos de vacío, que generaban mucho calor y se quemaban con frecuencia."],
+["¿Cuál era la computadora de unas 27 toneladas construida en 1945?",["UNIVAC I","IBM 1401","EDVAC","ENIAC"],3,"La ENIAC usaba unos 18,000 tubos de vacío y ocupaba más de 150 m²."],
+["El hardware es:",["El conjunto de programas","El sistema operativo","Los componentes físicos que se pueden tocar","Un tipo de antivirus"],2,"Hardware son las partes físicas: monitor, teclado, procesador, disco. Los programas son el software."],
+["¿Qué programa permite que el sistema operativo se comunique con una impresora?",["Driver","Navegador","Memoria RAM","Antivirus"],0,"El driver (controlador) es el puente entre el sistema operativo y un dispositivo."],
+["¿Qué memoria es volátil, es decir, se borra al apagar la computadora?",["ROM","Disco rígido","RAM","CD"],2,"La RAM es la memoria de trabajo temporal. La ROM conserva su contenido sin energía."],
+["¿Qué dispositivo guarda de forma permanente el sistema, los programas y tus archivos?",["Memoria RAM","Monitor","Teclado","Disco rígido"],3,"El disco rígido (disco duro) es el almacenamiento permanente."],
+["¿Cómo se debe sostener un CD o DVD?",["Tocando la cara brillante","Por los bordes o por el orificio central","Con la mano húmeda","Apoyando los dedos en el centro"],1,"Tocar la superficie brillante deja grasa y polvo que dañan la lectura."],
+["¿Qué debes hacer antes de desconectar un pendrive?",["Tirar del pendrive con rapidez","Apagar el monitor","Expulsarlo con seguridad","Reiniciar el mouse"],2,"Expulsar con seguridad evita que se corrompan los archivos."],
+["¿Cuál es la forma correcta de apagar una computadora?",["Desconectar el cable","Mantener presionado el botón","Cerrar la tapa","Cerrar los programas y usar la opción Apagar"],3,"Nunca se debe desconectar la energía directamente."],
+["¿Cuál de estos es un periférico de salida?",["Monitor","Teclado","Mouse","Micrófono"],0,"El monitor muestra información. Teclado, mouse y micrófono son de entrada."]]},
+{t:"Computación II",q:[
+["¿Qué invento dio origen a la segunda generación de computadoras?",["El microprocesador","El transistor","El tubo de vacío","Internet"],1,"El transistor, inventado en 1947, era más pequeño, más frío y más confiable que el tubo de vacío."],
+["¿Qué lenguajes de alto nivel surgieron en la segunda generación?",["Python y Java","HTML y CSS","FORTRAN y COBOL","Scratch y Pascal"],2,"FORTRAN fue para cálculos científicos y COBOL para aplicaciones de negocios."],
+["¿Qué tipo de memoria se popularizó en la segunda generación?",["Memoria flash","Núcleos magnéticos","Memoria en la nube","Tarjetas SD"],1,"Eran anillos magnetizables entrelazados en una malla de alambres."],
+["¿Qué es una netbook?",["Una computadora central de un banco","Un dispositivo solo táctil","Un servidor","Una portátil pequeña y económica para tareas básicas"],3,"Suele no tener unidad de CD/DVD y menos capacidad que una notebook."],
+["¿Cómo se llama la computadora enorme que atiende a miles de usuarios en bancos y gobiernos?",["Mainframe","Tablet","Notebook","Microcomputador"],0,"El mainframe procesa enormes volúmenes de datos con gran confiabilidad."],
+["Un dispositivo plano que se maneja principalmente con pantalla táctil es:",["Mainframe","Netbook","Tablet","Impresora"],2,"La tablet no necesita teclado ni mouse físicos."],
+["En la carta a un pariente, ¿qué recurso sirve para resaltar frases importantes?",["Cambiar el color del papel","Negrita y cursiva","Borrar el texto","Apagar el corrector"],1,"También se aplican tipos de letra, alineación, interlineado y revisión ortográfica."],
+["¿En qué unidad se mide la velocidad del procesador?",["Gigabytes (GB)","Pulgadas","Megabytes (MB)","Gigahercios (GHz)"],3,"Los GB miden la capacidad de memoria. Los GHz miden la velocidad."],
+["Si quieres abrir muchos programas a la vez con fluidez, ¿qué conviene tener más grande?",["Memoria RAM","Tamaño del gabinete","Largo del cable","Volumen de los parlantes"],0,"A mayor cantidad de RAM, más programas pueden trabajar al mismo tiempo."],
+["¿Qué dispositivo estabiliza el voltaje y además da energía de respaldo si se corta la luz?",["Regulador de voltaje","Router","UPS","Pendrive"],2,"El UPS permite apagar la computadora de forma segura sin perder información."]]}];
+var $=function(i){return document.getElementById(i)},N=0,graded=false,dl=null;
+var box=$("exam");
+EX.forEach(function(p,pi){
+ var h=document.createElement("h2");h.textContent=p.t;box.appendChild(h);
+ p.q.forEach(function(q,qi){
+  var id=pi+"_"+qi,c=document.createElement("div");c.className="card";c.id="c"+id;
+  var f=document.createElement("fieldset"),l=document.createElement("legend");l.textContent=(qi+1)+". "+q[0];f.appendChild(l);
+  q[1].forEach(function(o,oi){var lb=document.createElement("label"),r=document.createElement("input");r.type="radio";r.name="q"+id;r.value=oi;
+   r.addEventListener("change",prog);var s=document.createElement("span");s.textContent=o;lb.appendChild(r);lb.appendChild(s);f.appendChild(lb)});
+  var e=document.createElement("p");e.className="exp";e.id="e"+id;e.hidden=true;f.appendChild(e);c.appendChild(f);box.appendChild(c);N++;});});
+function ans(pi,qi){var r=document.querySelector('input[name="q'+pi+"_"+qi+'"]:checked');return r?+r.value:-1}
+function prog(){var n=0;EX.forEach(function(p,pi){p.q.forEach(function(q,qi){if(ans(pi,qi)>=0)n++})});$("prog").style.width=(100*n/N)+"%";return n}
+if(window.claude&&window.claude.use){window.claude.use("downloads").then(function(d){dl=d}).catch(function(){})}
+var R=null;
+$("go").addEventListener("click",function(){
+ if(graded)return;var n=prog();
+ if(n<N){$("msg").textContent="Te faltan "+(N-n)+" preguntas por responder.";return}
+ $("msg").textContent="";graded=true;$("go").hidden=true;
+ var parts=[],tot=0;
+ EX.forEach(function(p,pi){var s=0;p.q.forEach(function(q,qi){var a=ans(pi,qi),ok=a===q[2],c=$("c"+pi+"_"+qi),e=$("e"+pi+"_"+qi);
+  if(ok)s++;c.classList.add(ok?"ok":"bad");
+  c.querySelectorAll("input").forEach(function(x){x.disabled=true});
+  e.hidden=false;e.textContent=(ok?"Correcto. ":"Incorrecto. La respuesta es: "+q[1][q[2]]+". ")+q[3];});
+  parts.push(s);tot+=s;});
+ R={parts:parts,tot:tot};
+ var sec=$("res");sec.hidden=false;sec.innerHTML="";
+ var d=document.createElement("div");d.className="card";
+ var a=document.createElement("div");a.className="score";a.textContent=tot+" / "+N;
+ var b=document.createElement("p");b.textContent=(tot>=14?"¡Aprobado! Muy buen trabajo.":"Aún no alcanzas los 14 aciertos. Repasa las explicaciones e inténtalo otra vez.")+" Computación I: "+parts[0]+"/10 · Computación II: "+parts[1]+"/10.";
+ var bt=document.createElement("button");bt.textContent="Descargar PDF";bt.addEventListener("click",makePdf);
+ var bt2=document.createElement("button");bt2.className="alt";bt2.textContent="Intentar de nuevo";bt2.addEventListener("click",function(){location.reload()});
+ var h=document.createElement("p");h.className="exp";h.id="hint";
+ d.appendChild(a);d.appendChild(b);d.appendChild(bt);d.appendChild(bt2);d.appendChild(h);sec.appendChild(d);
+ sec.scrollIntoView({behavior:"smooth"});});
+async function makePdf(){
+ var hint=$("hint");
+  try{
+  var doc=new window.jspdf.jsPDF({unit:"mm",format:"a4"}),y=20,W=170;
+  var put=function(t,sz,bold,gap,col){doc.setFont("helvetica",bold?"bold":"normal");doc.setFontSize(sz);doc.setTextColor.apply(doc,col||[31,41,55]);
+   doc.splitTextToSize(t,W).forEach(function(ln){if(y>278){doc.addPage();y=20}doc.text(ln,20,y);y+=sz*0.45});y+=gap};
+  var nm=$("nombre").value.trim()||"Sin nombre";
+  put("Examen de Computación I y II",18,true,3,[20,39,91]);
+  put("Especialidades del Club de Conquistadores",11,false,5);
+  put("Conquistador: "+nm,12,true,1);
+  put("Fecha: "+new Date().toLocaleDateString("es"),11,false,3);
+  put("Resultado: "+R.tot+" / "+N+" ("+(R.tot>=14?"Aprobado":"No aprobado")+")  ·  Computación I: "+R.parts[0]+"/10  ·  Computación II: "+R.parts[1]+"/10",11,true,6);
+  EX.forEach(function(p,pi){put(p.t,14,true,3,[20,39,91]);
+   p.q.forEach(function(q,qi){var a=ans(pi,qi),ok=a===q[2];
+    put((qi+1)+". "+q[0],11,true,1);
+    put("Tu respuesta: "+q[1][a]+(ok?"  (correcta)":"  (incorrecta)"),11,false,ok?3:1,ok?[29,122,52]:[179,38,30]);
+    if(!ok)put("Respuesta correcta: "+q[1][q[2]],11,false,3,[29,122,52]);});y+=3;});
+  var fn="Examen_Computacion_I_II_"+(nm.replace(/[^A-Za-z0-9áéíóúñÁÉÍÓÚÑ ]/g,"").trim().replace(/\s+/g,"_")||"Conquistador")+".pdf";
+  if(dl){await dl.save({filename:fn,data:doc.output("arraybuffer")})}else{doc.save(fn)}
+  hint.textContent="Listo: tu PDF se está guardando.";
+ }catch(e){hint.textContent=(e&&e.code==="declined")?"Cancelaste la descarga. Puedes intentarlo de nuevo.":"No se pudo guardar el PDF. Revisa tu conexión a internet e inténtalo de nuevo."}}
+</script>
+</body>
+</html>
